@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>403</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container py-5" style="max-width: 680px;">
+  <div class="card card-body shadow-sm">
+    <h2>Acceso denegado (403)</h2>
+    <p class="text-muted mb-0">No tienes permisos para ver esta página.</p>
+    <div class="mt-3">
+      <a class="btn btn-dark" th:href="@{/catalog}">Volver</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

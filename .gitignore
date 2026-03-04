@@ -1,0 +1,10 @@
+target/
+bin/
+.classpath
+.project
+.settings/
+*.log
+*.tmp
+*.swp
+node_modules/
+.env

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/assets/css/styles.css}">
+</head>
+<body>
+
+<nav class="navbar px-3">
+  <div class="nav-left">
+    <a th:href="@{/catalog}" class="logo">ANDRALI</a>
+  </div>
+
+  <div class="nav-center">
+    <a th:href="@{/catalog}">CATÁLOGO</a>
+    <a th:href="@{/cart}">CARRITO (<span th:text="${cartCount}">0</span>)</a>
+    <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/products}">ADMIN</a>
+  </div>
+
+  <div class="nav-right">
+    <span class="me-3">Bienvenido, <b th:text="${#authentication.name}">usuario</b></span>
+    <form th:action="@{/logout}" method="post" class="d-inline">
+      <button class="btn btn-sm btn-outline-dark" type="submit">Logout</button>
+    </form>
+  </div>
+</nav>
+
+<section class="hero-section text-center">
+  <div class="container py-2">
+    <h1 class="display-4 fw-bold">Tienda de zapatos y carteras</h1>
+    <p class="lead text-muted">Adéntrate en nuestros productos</p>
+  </div>
+</section>
+
+<div class="container my-4">
+  <div th:if="${msgSuccess}" class="alert alert-success" th:text="${msgSuccess}"></div>
+
+  <form class="row g-2 align-items-end" th:action="@{/catalog}" method="get">
+    <div class="col-md-6">
+      <label class="form-label">Buscar por nombre</label>
+      <input class="form-control" name="q" th:value="${q}" placeholder="Ej: bolso, bota...">
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Categoría</label>
+      <select class="form-select" name="category">
+        <option value="" th:selected="${category == ''}">Todas</option>
+        <option value="Zapatos" th:selected="${category == 'Zapatos'}">Zapatos</option>
+        <option value="Carteras" th:selected="${category == 'Carteras'}">Carteras</option>
+      </select>
+    </div>
+    <div class="col-md-2 d-grid">
+      <button class="btn btn-dark" type="submit">Filtrar</button>
+    </div>
+  </form>
+
+  <hr class="my-4">
+
+  <h2 class="text-center mb-4 fw-bold">Nuestros Productos</h2>
+
+  <div class="row row-cols-1 row-cols-md-4 g-4">
+    <div class="col" th:each="p : ${products}">
+      <div class="card h-100">
+        <img th:src="@{${p.imagePath}}" class="card-img-top" th:alt="${p.name}">
+        <div class="card-body text-center">
+          <h5 class="card-title" th:text="${p.name}">Producto</h5>
+          <p class="card-text fw-bold">$<span th:text="${#numbers.formatInteger(p.price, 0, 'POINT')}">0</span></p>
+          <form th:action="@{'/cart/add/' + ${p.id}}" method="post">
+            <button class="btn btn-dark add-to-cart-btn" type="submit">Agregar al carrito</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
